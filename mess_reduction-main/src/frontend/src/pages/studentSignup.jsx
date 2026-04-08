@@ -97,7 +97,7 @@ export default function StudentSignup() {
                     </form>
                     <div className="mt-6 text-center">
                         Already have an account?{" "}
-                        <a className="uk-link" onClick={() => navigate("/Students-Login")} style={{ cursor: "pointer" }}>
+                        <a className="uk-link" onClick={() => navigate("/student-login")} style={{ cursor: "pointer" }}>
                             Sign in
                         </a>
                     </div>

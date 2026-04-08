@@ -2,7 +2,30 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import Logo from "../assets/cutnlogo.png";
 
-export default function () {
+export default function StudentLogin() {
+	const navigate = useNavigate();
+	const [form, setForm] = useState({ email: "", password: "" });
+	const [errors, setErrors] = useState({});
+
+	const handleChange = (e) => {
+		const { id, value } = e.target;
+		setForm((prev) => ({ ...prev, [id]: value }));
+		setErrors((prev) => ({ ...prev, [id]: false }));
+	};
+
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		const newErrors = {};
+		if (!form.email.trim()) newErrors.email = "The email field is required.";
+		if (!form.password.trim()) newErrors.password = "The password field is required.";
+
+		if (Object.keys(newErrors).length > 0) {
+			setErrors(newErrors);
+			return;
+		}
+		// TODO: handle login
+	};
+
 	return (
 		<div className="flex min-h-svh items-center justify-center p-4 md:bg-muted md:p-10">
 			<div className="w-full max-w-md">
@@ -17,37 +40,47 @@ export default function () {
 						<h1 className="uk-h4 text-blue-600 m-auto">Central University Of Tamil Nadu</h1>
 
 					</div>
-					<form className="mt-6 space-y-6" action="#" method="POST">
+					<form className="mt-6 space-y-6" onSubmit={handleSubmit}>
 						<div className="grid gap-y-1">
-							<label className="uk-form-label text-destructive" for="email">
+							<label className={`uk-form-label ${errors.email ? "text-destructive" : ""}`} htmlFor="email">
 								Email
 							</label>
 							<input
-								className="uk-input uk-form-destructive"
+								className={`uk-input ${errors.email ? "uk-form-destructive" : ""}`}
 								id="email"
 								type="text"
 								placeholder="john@example.com"
-								required
+								value={form.email}
+								onChange={handleChange}
 							/>
-							<div className="uk-anmt-shake uk-form-help text-destructive">
-								The email field is required.
-							</div>
+							{errors.email && (
+								<div className="uk-anmt-shake uk-form-help text-destructive">
+									{errors.email}
+								</div>
+							)}
 						</div>
 						<div className="grid gap-y-1">
-							<label className="uk-form-label" for="password">Password</label>
+							<label className={`uk-form-label ${errors.password ? "text-destructive" : ""}`} htmlFor="password">Password</label>
 							<input
-								className="uk-input"
+								className={`uk-input ${errors.password ? "uk-form-destructive" : ""}`}
 								id="password"
 								type="password"
 								placeholder="Password"
+								value={form.password}
+								onChange={handleChange}
 							/>
+							{errors.password && (
+								<div className="uk-anmt-shake uk-form-help text-destructive">
+									{errors.password}
+								</div>
+							)}
 						</div>
 						<button className="uk-btn uk-btn-primary block w-full">Sign in</button>
 						<div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
 						</div>
 					</form>
 					<div className="mt-6 text-center">
-						Don't have an account? <a className="uk-link" href="#">Sign up</a>
+						Don't have an account? <a className="uk-link" onClick={() => navigate("/student-signup")} style={{ cursor: "pointer" }}>Sign up</a>
 					</div>
 				</div>
 			</div>
