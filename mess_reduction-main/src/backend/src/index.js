@@ -4,4 +4,11 @@ import { Client } from 'pg'
   password: 'leo',
   database: 'mess',
 })
+ client.connect()
+.then(()=>{
+console.log("postgresSql");
+})
+.catch((err)=>{
+console.log("connection error",err);
+});
 export default client;

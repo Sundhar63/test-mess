@@ -16,5 +16,15 @@ export default defineConfig({
 			preflight: true,
 		}),
 	],
+	server: {
+		proxy: {
+			// All frontend fetch('/api/...') calls are forwarded to the backend
+			'/api': {
+				target: 'http://localhost:3000',
+				changeOrigin: true,
+				rewrite: (path) => path.replace(/^\/api/, ''),
+			},
+		},
+	},
 })
 

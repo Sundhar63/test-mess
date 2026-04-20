@@ -6,14 +6,17 @@ export default function CaretakerSignup() {
     const navigate = useNavigate();
     const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
     const [errors, setErrors] = useState({});
+    const [serverError, setServerError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         const { id, value } = e.target;
         setForm((prev) => ({ ...prev, [id]: value }));
         setErrors((prev) => ({ ...prev, [id]: false }));
+        setServerError("");
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const newErrors = {};
         if (!form.name.trim()) newErrors.name = "The name field is required.";
@@ -28,7 +31,25 @@ export default function CaretakerSignup() {
             setErrors(newErrors);
             return;
         }
-        // TODO: handle signup
+
+        setLoading(true);
+        try {
+            const res = await fetch("/api/caretaker/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: form.name, email: form.email, password: form.password }),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                setServerError(data.error || "Signup failed. Please try again.");
+            } else {
+                navigate("/caretaker-login");
+            }
+        } catch (err) {
+            setServerError("Network error. Is the backend running?");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -43,6 +64,13 @@ export default function CaretakerSignup() {
                     <div className="flex flex-col space-y-1.5">
                         <h1 className="uk-h4 text-blue-600 m-auto">Central University Of Tamil Nadu</h1>
                     </div>
+
+                    {serverError && (
+                        <div className="mt-4 rounded bg-red-50 p-3 text-sm text-red-600 border border-red-200">
+                            {serverError}
+                        </div>
+                    )}
+
                     <form className="mt-6 space-y-6" onSubmit={handleSubmit}>
 
                         <div className="grid gap-y-1">
@@ -93,7 +121,9 @@ export default function CaretakerSignup() {
                             {errors.confirm && <div className="uk-anmt-shake uk-form-help text-destructive">{errors.confirm}</div>}
                         </div>
 
-                        <button className="uk-btn uk-btn-primary block w-full">Sign up</button>
+                        <button className="uk-btn uk-btn-primary block w-full" disabled={loading}>
+                            {loading ? "Creating account..." : "Sign up"}
+                        </button>
                     </form>
                     <div className="mt-6 text-center">
                         Already have an account?{" "}

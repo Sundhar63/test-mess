@@ -23,6 +23,7 @@ import CaretakerLogin from "./pages/caretakerLogin.jsx";
 import AdminLogin from "./pages/adminLogin.jsx";
 import StudentSignup from "./pages/studentSignup.jsx";
 import CaretakerSignup from "./pages/caretakerSignup.jsx";
+import StudentReductionForm from "./pages/studentReductionForm.jsx";
 
 const router = createBrowserRouter([
   {
@@ -48,6 +49,10 @@ const router = createBrowserRouter([
   {
     path: "/admin-login",
     element: <AdminLogin />,
+  },
+  {
+    path: "/student/reduction",
+    element: <StudentReductionForm />,
   },
 
 ]);

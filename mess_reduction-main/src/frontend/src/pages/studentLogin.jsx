@@ -6,14 +6,17 @@ export default function StudentLogin() {
 	const navigate = useNavigate();
 	const [form, setForm] = useState({ email: "", password: "" });
 	const [errors, setErrors] = useState({});
+	const [serverError, setServerError] = useState("");
+	const [loading, setLoading] = useState(false);
 
 	const handleChange = (e) => {
 		const { id, value } = e.target;
 		setForm((prev) => ({ ...prev, [id]: value }));
 		setErrors((prev) => ({ ...prev, [id]: false }));
+		setServerError("");
 	};
 
-	const handleSubmit = (e) => {
+	const handleSubmit = async (e) => {
 		e.preventDefault();
 		const newErrors = {};
 		if (!form.email.trim()) newErrors.email = "The email field is required.";
@@ -23,7 +26,27 @@ export default function StudentLogin() {
 			setErrors(newErrors);
 			return;
 		}
-		// TODO: handle login
+
+		setLoading(true);
+		try {
+			const res = await fetch("/api/login", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ email: form.email, password: form.password }),
+			});
+			const data = await res.json();
+			if (!res.ok) {
+				setServerError(data.error || "Login failed. Please try again.");
+			} else {
+				// Store user info for the session (simple approach)
+				sessionStorage.setItem("user", JSON.stringify(data.user));
+				navigate("/student/reduction"); // redirect to reduction form
+			}
+		} catch (err) {
+			setServerError("Network error. Is the backend running?");
+		} finally {
+			setLoading(false);
+		}
 	};
 
 	return (
@@ -38,8 +61,14 @@ export default function StudentLogin() {
 					</div>
 					<div className="flex flex-col space-y-1.5">
 						<h1 className="uk-h4 text-blue-600 m-auto">Central University Of Tamil Nadu</h1>
-
 					</div>
+
+					{serverError && (
+						<div className="mt-4 rounded bg-red-50 p-3 text-sm text-red-600 border border-red-200">
+							{serverError}
+						</div>
+					)}
+
 					<form className="mt-6 space-y-6" onSubmit={handleSubmit}>
 						<div className="grid gap-y-1">
 							<label className={`uk-form-label ${errors.email ? "text-destructive" : ""}`} htmlFor="email">
@@ -75,9 +104,9 @@ export default function StudentLogin() {
 								</div>
 							)}
 						</div>
-						<button className="uk-btn uk-btn-primary block w-full">Sign in</button>
-						<div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
-						</div>
+						<button className="uk-btn uk-btn-primary block w-full" disabled={loading}>
+							{loading ? "Signing in..." : "Sign in"}
+						</button>
 					</form>
 					<div className="mt-6 text-center">
 						Don't have an account? <a className="uk-link" onClick={() => navigate("/student-signup")} style={{ cursor: "pointer" }}>Sign up</a>
