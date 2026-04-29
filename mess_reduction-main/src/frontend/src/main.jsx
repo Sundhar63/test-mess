@@ -22,13 +22,16 @@ import StudentLogin from "./pages/studentLogin.jsx";
 import CaretakerLogin from "./pages/caretakerLogin.jsx";
 import AdminLogin from "./pages/adminLogin.jsx";
 import StudentSignup from "./pages/studentSignup.jsx";
-import CaretakerSignup from "./pages/caretakerSignup.jsx";
 import StudentReductionForm from "./pages/studentReductionForm.jsx";
+import StudentProfile from "./pages/studentProfile.jsx";
+import NotFound from "./pages/notFound.jsx";
+import ErrorBoundary from "./components/errorBoundary.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Home />,
+    errorElement: <ErrorBoundary />,
   },
   {
     path: "/student-login",
@@ -39,12 +42,12 @@ const router = createBrowserRouter([
     element: <StudentSignup />,
   },
   {
-    path: "/caretaker-login",
-    element: <CaretakerLogin />,
+    path: "/student/profile",
+    element: <StudentProfile />,
   },
   {
-    path: "/caretaker-signup",
-    element: <CaretakerSignup />,
+    path: "/caretaker-login",
+    element: <CaretakerLogin />,
   },
   {
     path: "/admin-login",
@@ -54,7 +57,10 @@ const router = createBrowserRouter([
     path: "/student/reduction",
     element: <StudentReductionForm />,
   },
-
+  {
+    path: "*",
+    element: <NotFound />,
+  },
 ]);
 
 const root = document.getElementById("root");

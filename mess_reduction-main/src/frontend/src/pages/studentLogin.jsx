@@ -40,7 +40,7 @@ export default function StudentLogin() {
 			} else {
 				// Store user info for the session (simple approach)
 				sessionStorage.setItem("user", JSON.stringify(data.user));
-				navigate("/student/reduction"); // redirect to reduction form
+				navigate("/student/profile"); // redirect to profile page
 			}
 		} catch (err) {
 			setServerError("Network error. Is the backend running?");
@@ -110,6 +110,9 @@ export default function StudentLogin() {
 					</form>
 					<div className="mt-6 text-center">
 						Don't have an account? <a className="uk-link" onClick={() => navigate("/student-signup")} style={{ cursor: "pointer" }}>Sign up</a>
+					</div>
+					<div className="mt-4 text-center border-t pt-4">
+						<a className="uk-link text-black hover:text-slate-700" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>&larr; Back to Role Selection</a>
 					</div>
 				</div>
 			</div>

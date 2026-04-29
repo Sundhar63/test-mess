@@ -107,8 +107,8 @@ export default function CaretakerLogin() {
 							{loading ? "Signing in..." : "Sign in"}
 						</button>
 					</form>
-					<div className="mt-6 text-center">
-						Don't have an account? <a className="uk-link" onClick={() => navigate("/caretaker-signup")} style={{ cursor: "pointer" }}>Sign up</a>
+					<div className="mt-6 text-center border-t pt-4">
+						<a className="uk-link text-black hover:text-slate-700" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>&larr; Back to Role Selection</a>
 					</div>
 				</div>
 			</div>
